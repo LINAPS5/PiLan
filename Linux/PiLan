@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+case "$(uname -m)" in
+  x86_64|amd64) arch=x64 ;;
+  aarch64|arm64)
+    if [ "$(getconf LONG_BIT 2>/dev/null || echo 64)" = 32 ]; then arch=arm; else arch=arm64; fi ;;
+  armv7*|armv8l|armhf) arch=arm ;;
+  *) printf '%s\n' "Pi LAN: unsupported Linux CPU ($(uname -m))" >&2; exit 1 ;;
+esac
+exec "$base/bin/PiLan-$arch" "$@"

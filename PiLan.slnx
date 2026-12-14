@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PiLan/PiLan.csproj" />
+  <Project Path="Linux/Linux.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>
